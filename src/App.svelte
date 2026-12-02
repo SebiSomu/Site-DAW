@@ -6,6 +6,7 @@
   import { auth } from './lib/stores/auth.svelte'
   import AboutPage from './pages/AboutPage.svelte'
   import AdminActivityPage from './pages/admin/AdminActivityPage.svelte'
+  import AdminCategoriesPage from './pages/admin/AdminCategoriesPage.svelte'
   import AdminDashboardPage from './pages/admin/AdminDashboardPage.svelte'
   import AdminMessagesPage from './pages/admin/AdminMessagesPage.svelte'
   import AdminOrderPage from './pages/admin/AdminOrderPage.svelte'
@@ -82,6 +83,8 @@
     {#key adminProductId}
       <AdminProductEditPage id={adminProductId} />
     {/key}
+  {:else if path === '/admin/categories'}
+    <AdminCategoriesPage />
   {:else if path === '/admin/orders'}
     <AdminOrdersPage />
   {:else if adminOrderId}

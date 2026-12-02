@@ -193,6 +193,8 @@ Every route needs an admin session: a guest gets `401`, a client `403` (logged a
 | POST | `/api/admin/products/<id>/images` | Multipart `photo` + `alt_text`. Runs the upload checks (12 MB, `.jpg .jpeg .png .webp`, real format, nothing hidden after the picture), stores a clean WebP under a random name. `400`/`413` with a clear message, nothing stored on failure; at most 8 photos a jar |
 | POST | `/api/admin/images/<id>/main` | Makes this the photo shown on cards and first on the jar's page |
 | DELETE | `/api/admin/images/<id>` | Removes the photo and its file |
+| GET / POST | `/api/admin/categories` | Every shelf A to Z with its jar count / add a shelf: `{name, slug?, description}`. The web address is made from the name when `slug` is left out; text is stored as plain text; `409` when the name or address is taken |
+| PUT / DELETE | `/api/admin/categories/<id>` | Rename a shelf or change its description (the web address never changes, so links and the home page shelves keep working) / delete it. `409` while the shelf still holds jars |
 | GET | `/api/admin/summary` | Dashboard: takings from paid orders, orders to send, orders awaiting payment, messages, orders by status, jars with 5 or fewer left, the 5 newest orders. All computed, nothing stored |
 | GET | `/api/admin/orders?status=` | Every client's orders, newest first, with the customer and payment status; optional filter by status code, `400` for an unknown one |
 | GET | `/api/admin/orders/<id>` | Order detail with the customer, address, payment and the statuses it can move to next |

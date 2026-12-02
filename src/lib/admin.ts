@@ -10,6 +10,7 @@ const LEI_PATTERN = /^\d{1,5}(?:[.,]\d{1,2})?$/
 export const ADMIN_LINKS: NavLink[] = [
   { href: '/admin', label: 'Dashboard' },
   { href: '/admin/products', label: 'Jars' },
+  { href: '/admin/categories', label: 'Shelves' },
   { href: '/admin/orders', label: 'Orders' },
   { href: '/admin/messages', label: 'Messages' },
   { href: '/admin/activity-log', label: 'Activity log' },

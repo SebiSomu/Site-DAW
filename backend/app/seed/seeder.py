@@ -104,7 +104,7 @@ class DatabaseSeeder:
         password = current_app.config["ADMIN_PASSWORD"]
         if not password or self.users.email_exists(email):
             return
-        self._create_user(email, password, "Maria", "Popescu", RoleName.ADMIN)
+        self._create_user(email, password, "Sebastian", "Șomu", RoleName.ADMIN)
 
     def seed_demo_client(self) -> None:
         if self.users.email_exists(DEMO_CLIENT_EMAIL):

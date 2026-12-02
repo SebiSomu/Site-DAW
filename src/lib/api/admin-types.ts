@@ -129,3 +129,17 @@ export interface ContactDetails {
   subject: string
   message: string
 }
+
+export interface AdminCategory {
+  id: number
+  name: string
+  slug: string
+  description: string
+  product_count: number
+}
+
+export interface AdminCategoryInput {
+  name: string
+  slug: string | null
+  description: string
+}

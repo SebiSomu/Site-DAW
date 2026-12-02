@@ -76,3 +76,4 @@ desktop.ini
 
 # Coverage reports
 coverage/
+_upload-tests/*

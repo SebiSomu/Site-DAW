@@ -3,7 +3,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints
 
-from app.models import Order, OrderStatus, OrderStatusCode, Product, ProductImage, User
+from app.models import Category, Order, OrderStatus, OrderStatusCode, Product, ProductImage, User
 from app.schemas.auth import RequestSchema
 from app.schemas.catalog import CategoryRef
 from app.schemas.shop import OrderItemResponse, OrderStatusRef
@@ -32,6 +32,36 @@ class AdminProductRequest(RequestSchema):
     stock: int = Field(ge=0, le=MAX_STOCK)
     ingredients: list[IngredientName] = Field(default_factory=list, max_length=MAX_INGREDIENTS)
     is_active: bool = True
+
+
+CategoryName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+NewCategorySlug = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+]
+
+
+class AdminCategoryRequest(RequestSchema):
+    name: CategoryName
+    slug: NewCategorySlug | None = None
+    description: str = Field(default="", max_length=500)
+
+
+class AdminCategoryResponse(BaseModel):
+    id: int
+    name: str
+    slug: str
+    description: str
+    product_count: int
+
+    @classmethod
+    def from_category(cls, category: Category) -> "AdminCategoryResponse":
+        return cls(
+            id=category.id,
+            name=category.name,
+            slug=category.slug,
+            description=category.description,
+            product_count=len(category.products),
+        )
 
 
 class ImageUploadForm(RequestSchema):

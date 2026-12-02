@@ -4,6 +4,8 @@ from flask import request
 from pydantic import BaseModel
 
 from app.schemas.admin import (
+    AdminCategoryRequest,
+    AdminCategoryResponse,
     AdminOrderDetail,
     AdminOrderQuery,
     AdminOrderSummary,
@@ -53,6 +55,8 @@ __all__ = [
     "LowStockJar",
     "OrderStatusChangeRequest",
     "StatusCount",
+    "AdminCategoryRequest",
+    "AdminCategoryResponse",
     "AdminProductDetail",
     "AdminProductRequest",
     "AdminProductSummary",

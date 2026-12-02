@@ -2,6 +2,8 @@ from flask import Blueprint, current_app, jsonify, request
 
 from app.models import RoleName
 from app.schemas import (
+    AdminCategoryRequest,
+    AdminCategoryResponse,
     AdminOrderDetail,
     AdminOrderQuery,
     AdminOrderSummary,
@@ -25,6 +27,7 @@ from app.schemas.contact import (
 )
 from app.security import role_required
 from app.services.activity_log_reader import ActivityLogReader, LogFilter
+from app.services.admin_category_service import AdminCategoryService
 from app.services.admin_order_service import AdminOrderService
 from app.services.admin_product_service import AdminProductService
 from app.services.contact_service import ContactService
@@ -35,6 +38,10 @@ admin_only = role_required(RoleName.ADMIN)
 
 def product_json(product, status: int = 200):
     return jsonify(product=AdminProductDetail.from_product(product).model_dump(mode="json")), status
+
+
+def category_json(category, status: int = 200):
+    return jsonify(category=AdminCategoryResponse.from_category(category).model_dump(mode="json")), status
 
 
 @admin_bp.get("/products")
@@ -86,6 +93,32 @@ def make_main_image(image_id: int):
 @admin_only
 def delete_image(image_id: int):
     return product_json(AdminProductService().delete_image(image_id))
+
+
+@admin_bp.get("/categories")
+@admin_only
+def list_categories():
+    categories = AdminCategoryService().list_all()
+    return jsonify(categories=[AdminCategoryResponse.from_category(category).model_dump(mode="json") for category in categories])
+
+
+@admin_bp.post("/categories")
+@admin_only
+def create_category():
+    return category_json(AdminCategoryService().create(parse_body(AdminCategoryRequest)), 201)
+
+
+@admin_bp.put("/categories/<int:category_id>")
+@admin_only
+def update_category(category_id: int):
+    return category_json(AdminCategoryService().update(category_id, parse_body(AdminCategoryRequest)))
+
+
+@admin_bp.delete("/categories/<int:category_id>")
+@admin_only
+def delete_category(category_id: int):
+    AdminCategoryService().delete(category_id)
+    return "", 204
 
 
 def admin_order_json(service: AdminOrderService, order):
